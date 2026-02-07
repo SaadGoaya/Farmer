@@ -1,15 +1,12 @@
-# Node modules
 node_modules/
 frontend/node_modules/
 frontend/react-app/node_modules/
-
-# Build outputs
 dist/
 build/
-
-# System files
+.env
 .DS_Store
-Thumbs.db
-
-# IDE
 .vscode/
+.idea/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
