@@ -3,7 +3,7 @@ services:
     name: agri-backend
     env: node
     plan: free
-    repo: https://github.com/YOUR_GITHUB_USERNAME/agri-guide-ai
+    repo: https://github.com/jahangirarslan321-boop/Farmer-aid.git
     branch: main
     buildCommand: "cd backend && npm install"
     startCommand: "node backend/server.js"
