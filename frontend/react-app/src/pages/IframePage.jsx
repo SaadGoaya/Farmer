@@ -1,15 +1,16 @@
 import React from 'react'
 
 export default function IframePage({ srcPath }) {
-  // srcPath should point to a copy of the original HTML file placed in the same public folder as this React app.
-  // To preserve exact UI/JS, place index.html, weather.html, diseases.html, ai-assistant.html, about.html
-  // into `frontend/react-app/public/` so they are served at `/index.html`, `/weather.html`, etc.
+  // We configure Vite to serve the original `frontend/` folder as the public directory
+  // (see vite.config.js -> publicDir). That means the original pages remain untouched
+  // at the root paths: `/index.html`, `/weather.html`, `/diseases.html`, `/ai-assistant.html`, `/about.html`.
+  // The iframe srcPath should reference those root paths (e.g. `/index.html`).
 
   return (
     <iframe
       src={srcPath}
       title="Farmer Aid"
-      style={{width:'100%',height:'100%',border:0}}
+      style={{ width: '100%', height: '100%', border: 0 }}
       sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
     />
   )
