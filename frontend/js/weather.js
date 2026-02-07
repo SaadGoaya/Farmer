@@ -8,11 +8,9 @@
  */
 
 // ---- Constants ----
-// When developing with the static frontend server (live-server) on port 3000,
-// calls to `/api/*` should be proxied to the backend running on port 5000.
-// Use `API_BASE` to prefix backend requests during local development; leave
-// empty in production so relative `/api/...` paths work.
-const API_BASE = (typeof window !== 'undefined' && (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && (window.location.port === '3000')) ? 'http://localhost:5000' : '';
+// Use relative `/api` paths so the dev server can proxy requests and production
+// can use the same relative endpoints. Keep `API_BASE` empty.
+const API_BASE = '';
 
 const GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
