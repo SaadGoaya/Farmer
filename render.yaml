@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: agri-backend
+    env: node
+    plan: free
+    repo: https://github.com/YOUR_GITHUB_USERNAME/agri-guide-ai
+    branch: main
+    buildCommand: "cd backend && npm install"
+    startCommand: "node backend/server.js"
+    envVars:
+      - key: GEMINI_API_KEY_AI
+        sync: false
+      - key: GEMINI_API_KEY_DISEASE
+        sync: false
+    rootDir: .

@@ -1,0 +1,32 @@
+version: 1.0
+services:
+  backend:
+    type: web
+    name: agri-guide-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL} # Replace with your actual database URL
+    healthCheckPath: /health
+    healthCheckInterval: 30s
+    healthCheckTimeout: 5s
+    healthCheckRetries: 3
+    healthCheckSuccessThreshold: 1
+    healthCheckFailureThreshold: 3
+    autoDeploy: true
+    routes:
+      - src: /
+        dest: /src/server.ts
+      - src: /api/(.*)
+        dest: /src/routes/gemini.ts
+    static:
+      - path: /public
+        dest: /public
+        cacheControl: max-age=3600
+    webhooks:
+      - type: deploy
+        url: https://your-webhook-url.com # Replace with your actual webhook URL if needed

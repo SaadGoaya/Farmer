@@ -6,5 +6,16 @@ import path from 'path'
 // This avoids copying binary image assets while keeping the duplicated HTML identical.
 export default defineConfig({
   plugins: [react()],
-  publicDir: path.resolve(__dirname, '..')
+  publicDir: path.resolve(__dirname, '..'),
+  server: {
+    proxy: {
+      // Proxy /api requests to the backend server running on port 5000
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true,
+        secure: false,
+        rewrite: (p) => p // keep the path as-is
+      }
+    }
+  }
 })
