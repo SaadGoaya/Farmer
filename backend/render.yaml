@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: farmer-aid-backend
+    env: node
+    branch: main
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    autoDeploy: true
+    plan: free
+    disk: 1024
+    # NOTE: Do NOT put real secrets here. Configure sensitive keys in the Render dashboard
+    # after connecting this repository.

@@ -9,7 +9,8 @@
 
 // ---- Constants ----
 // Use relative `/api` paths so the dev server can proxy requests and production
-// can use the same relative endpoints. Keep `API_BASE` empty.
+// Keep `API_BASE` empty so Vite's dev server can proxy `/api` to the backend.
+// For Vercel production, Vite rewrite will proxy to Render backend
 const API_BASE = '';
 
 const GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search";

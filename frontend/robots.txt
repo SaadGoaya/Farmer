@@ -1,5 +1,29 @@
+# allow all crawlers by default
 User-agent: *
+Disallow:
+
+# block sensitive or irrelevant folders/files
+Disallow: /node_modules/
+Disallow: /backend/
+Disallow: /frontend/react-app/   # if you only serve the built files
+Disallow: /private/              # hypothetical private directory
+Disallow: /*.log$                # block any log files
+Disallow: /*?sessionid=          # block URL parameters that create duplicates
+
+# speed control
+Crawl-delay: 10   # seconds between requests (useful if your server is small)
+
+# point bots to your sitemap(s)
+Sitemap: https://www.yoursite.com/sitemap.xml
+Sitemap: https://www.yoursite.com/extra-sitemap.xml  # if you have multiple
+
+# optional: specific rules for individual bots
+User-agent: Googlebot
 Allow: /
 
-# Sitemap location
-Sitemap: /sitemap.xml
+User-agent: Bingbot
+Allow: /
+
+# prevent image indexing (if desired)
+User-agent: *
+Disallow: /images/drafts/

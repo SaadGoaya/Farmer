@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "live-server --port=3000 --open=./index.html",
+    "dev": "npm --prefix react-app run dev",
     "dve": "npm run dev"
   },
   "devDependencies": {
